@@ -462,7 +462,7 @@
 }
 
 .case-story-media figure { min-width: 0; margin: 0; }
-.case-story-media img { display: block; width: 100%; }
+.case-story-media img { display: block; width: 100%; height: auto; object-fit: contain; }
 .case-story-media-scenes img { height: 210px; object-fit: cover; }
 .case-story-media-evidence { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); }
 .case-story-media-evidence img { height: auto; object-fit: contain; }

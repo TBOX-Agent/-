@@ -4,12 +4,18 @@ body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
 .portfolio-public .preview-overlay {
   position: fixed;
   inset: 0;
-  padding: 24px;
-  overflow: auto;
+  padding: 48px;
+  overflow: hidden;
   background: #fff;
   backdrop-filter: none;
 }
-.portfolio-public .preview-frame { width: min(100%, 1440px); box-shadow: none; border: 0; }
+.portfolio-public .preview-frame {
+  width: min(1200px, calc(100vw - 96px), calc(160dvh - 154px));
+  max-width: 100%;
+  height: auto;
+  box-shadow: none;
+  border: 0;
+}
 .portfolio-public .preview-actions { top: 14px; right: 18px; }
 .portfolio-public .preview-actions button {
   display: inline-flex;
@@ -25,5 +31,6 @@ body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
 }
 .portfolio-public .preview-actions button:focus-visible { outline: 2px solid #202326; outline-offset: 3px; }
 @media (max-width: 720px) {
-  .portfolio-public .preview-overlay { padding: 8px; }
+  .portfolio-public .preview-overlay { padding: 16px; }
+  .portfolio-public .preview-frame { width: min(calc(100vw - 32px), calc(160dvh - 64px)); }
 }

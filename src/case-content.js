@@ -43,7 +43,8 @@ export function prepareNarrativeCases(overlay, pageId) {
       "account-game.webp": { id: "5f1af3d6000000000100a6a5", name: "方舟庄园主" },
     };
     accounts.forEach((figure) => {
-      const filename = figure.querySelector("img").getAttribute("src").split("/").pop();
+      const filename = figure.querySelector("img").getAttribute("src").split("/").pop()
+        .replace(/\.w\d+(?=\.webp$)/, "");
       const profile = accountProfiles[filename];
       if (!profile) return;
       const link = document.createElement("a");
