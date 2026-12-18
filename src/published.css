@@ -1,0 +1,29 @@
+/* Only loaded by the deployment entry; the local editor keeps its own shell. */
+body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
+.portfolio-public #app:empty { display: none; }
+.portfolio-public .preview-overlay {
+  position: fixed;
+  inset: 0;
+  padding: 24px;
+  overflow: auto;
+  background: #fff;
+  backdrop-filter: none;
+}
+.portfolio-public .preview-frame { width: min(100%, 1440px); box-shadow: none; border: 0; }
+.portfolio-public .preview-actions { top: 14px; right: 18px; }
+.portfolio-public .preview-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #d7e6ef;
+  border-radius: 50%;
+  background: #fff;
+  color: #506b84;
+}
+.portfolio-public .preview-actions button:focus-visible { outline: 2px solid #202326; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .portfolio-public .preview-overlay { padding: 8px; }
+}
