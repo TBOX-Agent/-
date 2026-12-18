@@ -4,19 +4,29 @@ body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
 .portfolio-public .preview-overlay {
   position: fixed;
   inset: 0;
-  padding: 48px;
+  padding: 20px;
   overflow: hidden;
   background: #fff;
   backdrop-filter: none;
 }
 .portfolio-public .preview-frame {
-  width: min(1200px, calc(100vw - 96px), calc(160dvh - 154px));
+  width: 90vw;
   max-width: 100%;
-  height: auto;
+  height: min(56.25vw, 90dvh);
+  aspect-ratio: auto;
   box-shadow: none;
   border: 0;
 }
 .portfolio-public .preview-actions { top: 14px; right: 18px; }
+.portfolio-public .id-badge { container-type: size; padding: 6% 9% 5%; }
+.portfolio-public .badge-brand { font-size: min(8cqw, 4.5cqh); }
+.portfolio-public .badge-brand-dot { width: min(15cqw, 8cqh); }
+.portfolio-public .badge-title { padding: 5% 0; }
+.portfolio-public .badge-title strong { font-size: min(22cqw, 11cqh); margin: 3% 0; }
+.portfolio-public .badge-title small { font-size: min(7cqw, 3.5cqh); }
+.portfolio-public .badge-nav-row b { font-size: min(8cqw, 4.5cqh); }
+.portfolio-public .badge-nav-row span { font-size: min(8.5cqw, 5cqh); }
+.portfolio-public .badge-nav-row i { font-size: min(10cqw, 5cqh); }
 .portfolio-public .preview-actions button {
   display: inline-flex;
   align-items: center;
@@ -33,4 +43,5 @@ body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
 @media (max-width: 720px) {
   .portfolio-public .preview-overlay { padding: 16px; }
   .portfolio-public .preview-frame { width: min(calc(100vw - 32px), calc(160dvh - 64px)); }
+  .portfolio-public .preview-frame { height: auto; aspect-ratio: 16 / 10; }
 }
