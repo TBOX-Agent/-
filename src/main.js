@@ -52,13 +52,13 @@ const HOME_INTRO_METRICS = {
 const HOME_INTRO_DURATION_MS = 2050;
 const PORTFOLIO_SECTIONS = [
   ["01", "重点项目", "page-featured"],
-  ["02", "活动运营", "page-events"],
+  ["02", "活动策划", "page-events"],
   ["03", "内容运营", "page-content"],
   ["04", "关于我", "page-about"],
 ];
 const HOME_SECTION_LABELS = {
   "page-featured": "精选项目",
-  "page-events": "活动案例",
+  "page-events": "活动策划",
   "page-content": "内容作品",
   "page-about": "关于我",
 };
@@ -2045,9 +2045,9 @@ function renderActivityProjectDetail() {
           <div class="project-detail-summary-top">
             <span class="project-detail-index">ACTIVITY / 03 PROJECTS</span>
             <p class="project-detail-eyebrow">活动策划 · 现场执行</p>
-            <h2 id="activity-project-title">活动<br />运营</h2>
+            <h2 id="activity-project-title">活动策划<br />与执行</h2>
             <p class="project-detail-lead">
-              从参与路径到现场协同，再到活动后的内容回收，展示我如何把方案落到真实场景。
+              以活动策划为主线，覆盖目标拆解、流程设计、物料准备、现场协同与活动复盘；内容作品作为活动传播与用户承接的补充能力。
             </p>
           </div>
 
@@ -2185,7 +2185,7 @@ function renderContentProjectDetail() {
             <p class="project-detail-eyebrow">品牌内容 · 新媒体矩阵</p>
             <h2 id="content-project-title">内容<br />运营</h2>
             <p class="project-detail-lead">
-              从品牌账号到 AI 内容工具，展示选题、生产、分发和效率优化的完整内容能力。
+              内容作品作为活动策划的传播补充，展示如何把活动前后的选题、生产、分发和用户承接做成可持续内容。
             </p>
           </div>
 

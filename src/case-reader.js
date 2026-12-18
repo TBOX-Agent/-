@@ -3,7 +3,7 @@ import { setupPlayfulReader } from "./playful-motion.js";
 
 const SECTION_NAMES = {
   "page-featured": "重点项目",
-  "page-events": "活动运营",
+  "page-events": "活动策划",
   "page-content": "内容运营",
 };
 
@@ -17,6 +17,12 @@ const CONTENT_LABELS = {
   "ant-content": "品牌内容运营与 AI 提效",
   "hotel-content": "酒店及马会新媒体与直播运营",
   "shang-content": "多平台内容运营",
+};
+
+const SECTION_INTROS = {
+  "page-featured": ["从活动策划到落地，再到内容传播", "先看上海外滩大会的展台策划、筹备与现场协作，再看小红书矩阵中的内容传播、团队协同和数据复盘能力。"],
+  "page-events": ["活动策划与执行", "小小视光师展示任务地图与集章规则策划；酒店模特大赛及活动合集展示现场执行。各项目按实际职责呈现。"],
+  "page-content": ["内容作品与传播能力", "品牌账号、图文视频和 AI 工具是我的另一项优势，可用于活动预热、内容传播与用户承接。以下按公司展示具体作品。"],
 };
 
 // Reuse the existing case content so roles, evidence and figures keep one source.
@@ -37,6 +43,15 @@ export function setupCaseReader(overlay, pageId) {
   overlay.classList.add("case-reader");
   overlay.dataset.caseSection = pageId;
   summary.remove();
+  const [introTitle, introCopy] = SECTION_INTROS[pageId];
+  const introduction = document.createElement("section");
+  introduction.className = "case-section-intro";
+  const introductionTitle = document.createElement("h2");
+  introductionTitle.textContent = introTitle;
+  const introductionCopy = document.createElement("p");
+  introductionCopy.textContent = introCopy;
+  introduction.append(introductionTitle, introductionCopy);
+  scroller.prepend(introduction);
 
   const toolbar = document.createElement("header");
   toolbar.className = "case-toolbar";
@@ -91,6 +106,13 @@ export function setupCaseReader(overlay, pageId) {
     const copy = document.createElement("div");
     copy.className = "case-hero-copy";
     const kicker = heading.querySelector("span");
+    if (pageId === "page-events") {
+      kicker.textContent = {
+        optometrist: "互动策划 / 任务地图与集章规则",
+        model: "现场执行 / 直播、拍摄与用餐协调",
+        "activity-collection": "执行经验 / 酒店及品牌活动",
+      }[section.dataset.detailProject];
+    }
     if (companies) kicker.textContent = section.dataset.detailProject === "ai-skill" ? "工作方法 / AI 提效" : CONTENT_LABELS[section.dataset.detailProject];
     const metadata = heading.querySelector("p");
     copy.append(kicker, title);

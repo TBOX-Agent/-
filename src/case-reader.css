@@ -154,6 +154,32 @@
 
 .case-reader .case-project::before { display: none; }
 
+.case-section-intro {
+  width: calc(100% - 96px);
+  max-width: 1280px;
+  margin: 24px auto 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--case-line);
+}
+.case-reader .case-section-intro h2 {
+  margin: 0 0 8px;
+  color: var(--case-ink);
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+.case-reader .case-section-intro p {
+  max-width: 74em;
+  margin: 0;
+  color: #61686e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 720px) {
+  .case-section-intro { width: calc(100% - 32px); margin-top: 18px; padding-bottom: 14px; }
+  .case-reader .case-section-intro h2 { font-size: 20px; }
+}
+
 .case-hero {
   display: grid;
   width: calc(100% - 96px);
