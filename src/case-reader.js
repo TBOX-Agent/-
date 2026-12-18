@@ -111,7 +111,7 @@ export function setupCaseReader(overlay, pageId) {
         const source = figure.querySelector("img");
         if (source) {
           const cover = source.cloneNode(true);
-          cover.loading = "eager";
+          cover.loading = "lazy";
           visual.append(cover);
           visual.classList.add("case-hero-contain");
         }
@@ -120,7 +120,7 @@ export function setupCaseReader(overlay, pageId) {
       const source = section.querySelector("img");
       if (source) {
         const cover = source.cloneNode(true);
-        cover.loading = "eager";
+        cover.loading = "lazy";
         visual.append(cover);
         visual.classList.add("case-hero-contain");
       }
@@ -191,6 +191,15 @@ export function setupCaseReader(overlay, pageId) {
       position.textContent = `公司 ${companies.indexOf(company) + 1} / ${companies.length}`;
     }
     scroller.scrollTo({ top: 0, behavior: "instant" });
+    // Only the active case's first screen should compete for network priority.
+    const visibleBottom = scroller.getBoundingClientRect().bottom + 120;
+    [...next.querySelectorAll("img")].forEach((img, imageIndex) => {
+      const bounds = img.getBoundingClientRect();
+      if (bounds.height && bounds.top < visibleBottom) {
+        img.loading = "eager";
+        img.fetchPriority = imageIndex < 2 ? "high" : "auto";
+      }
+    });
     scroller.focus({ preventScroll: true });
     lively.enter(next, index);
   }

@@ -245,42 +245,74 @@
     {
       "id": "stationery-laptop-v2",
       "name": "贴纸笔记本电脑 · 新版",
-      "dataUrl": "./assets/stationery-v2/laptop-stickers-v2.png"
+      "dataUrl": "./assets/stationery-v2/laptop-stickers-v2.webp",
+      "srcSet": "./assets/stationery-v2/laptop-stickers-v2.w240.webp 240w, ./assets/stationery-v2/laptop-stickers-v2.w480.webp 480w, ./assets/stationery-v2/laptop-stickers-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 297px, 20.625vw"
     },
     {
       "id": "stationery-ruler-v2",
       "name": "透明刻度尺 · 新版",
-      "dataUrl": "./assets/stationery-v2/ruler-v2.png"
+      "dataUrl": "./assets/stationery-v2/ruler-v2.webp",
+      "srcSet": "./assets/stationery-v2/ruler-v2.w240.webp 240w, ./assets/stationery-v2/ruler-v2.w480.webp 480w, ./assets/stationery-v2/ruler-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 297px, 20.625vw"
     },
     {
       "id": "stationery-camera-v2",
       "name": "复古胶片相机 · 新版",
-      "dataUrl": "./assets/stationery-v2/camera-v2.png"
+      "dataUrl": "./assets/stationery-v2/camera-v2.webp",
+      "srcSet": "./assets/stationery-v2/camera-v2.w240.webp 240w, ./assets/stationery-v2/camera-v2.w480.webp 480w, ./assets/stationery-v2/camera-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 256px, 17.812vw"
     },
     {
       "id": "stationery-teddy-v2",
       "name": "棕色泰迪熊 · 新版",
-      "dataUrl": "./assets/stationery-v2/teddy-bear-v2.png"
+      "dataUrl": "./assets/stationery-v2/teddy-bear-v2.webp",
+      "srcSet": "./assets/stationery-v2/teddy-bear-v2.w240.webp 240w, ./assets/stationery-v2/teddy-bear-v2.w480.webp 480w, ./assets/stationery-v2/teddy-bear-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 198px, 13.750vw"
     },
     {
       "id": "stationery-folder-v2",
       "name": "A4 文件夹 · 新版",
-      "dataUrl": "./assets/stationery-v2/folder-v2.png"
+      "dataUrl": "./assets/stationery-v2/folder-v2.webp",
+      "srcSet": "./assets/stationery-v2/folder-v2.w240.webp 240w, ./assets/stationery-v2/folder-v2.w480.webp 480w, ./assets/stationery-v2/folder-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 261px, 18.125vw"
     },
     {
       "id": "stationery-notes-v2",
       "name": "多款小便签 · 新版",
-      "dataUrl": "./assets/stationery-v2/sticky-notes-v2.png"
+      "dataUrl": "./assets/stationery-v2/sticky-notes-v2.webp",
+      "srcSet": "./assets/stationery-v2/sticky-notes-v2.w240.webp 240w, ./assets/stationery-v2/sticky-notes-v2.w480.webp 480w, ./assets/stationery-v2/sticky-notes-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 198px, 13.750vw"
     },
     {
       "id": "stationery-brushes-v2",
       "name": "木柄画笔组 · 新版",
-      "dataUrl": "./assets/stationery-v2/paint-brushes-v2.png"
+      "dataUrl": "./assets/stationery-v2/paint-brushes-v2.webp",
+      "srcSet": "./assets/stationery-v2/paint-brushes-v2.w240.webp 240w, ./assets/stationery-v2/paint-brushes-v2.w480.webp 480w, ./assets/stationery-v2/paint-brushes-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 252px, 17.500vw"
     },
     {
       "id": "stationery-palette-v2",
       "name": "木质调色盘 · 新版",
-      "dataUrl": "./assets/stationery-v2/wood-palette-v2.png"
+      "dataUrl": "./assets/stationery-v2/wood-palette-v2.webp",
+      "srcSet": "./assets/stationery-v2/wood-palette-v2.w240.webp 240w, ./assets/stationery-v2/wood-palette-v2.w480.webp 480w, ./assets/stationery-v2/wood-palette-v2.webp 768w",
+      "width": 768,
+      "height": 768,
+      "sizes": "(min-width: 1488px) 225px, 15.625vw"
     }
   ]
 }

@@ -7,21 +7,21 @@ import { renderIcons } from "./icons.js";
 import { loadProject, saveProject } from "./storage.js";
 
 const STARTER_ASSETS = [
-  ["starter-id-card", "个人工牌", "./assets/starter/business-card.png"],
-  ["starter-computer", "电脑", "./assets/starter/computer.png"],
-  ["starter-camera", "相机", "./assets/starter/camera.png"],
-  ["starter-folder", "文件夹", "./assets/starter/folder.png"],
-  ["starter-plush", "玩偶", "./assets/starter/plush-rabbit.png"],
-  ["starter-palette", "画笔与调色盘", "./assets/starter/palette.png"],
-  ["starter-notebook", "便签本", "./assets/starter/notebook.png"],
-  ["stationery-laptop-v2", "贴纸笔记本电脑 · 新版", "./assets/stationery-v2/laptop-stickers-v2.png"],
-  ["stationery-ruler-v2", "透明刻度尺 · 新版", "./assets/stationery-v2/ruler-v2.png"],
-  ["stationery-camera-v2", "复古胶片相机 · 新版", "./assets/stationery-v2/camera-v2.png"],
-  ["stationery-teddy-v2", "棕色泰迪熊 · 新版", "./assets/stationery-v2/teddy-bear-v2.png"],
-  ["stationery-folder-v2", "A4 文件夹 · 新版", "./assets/stationery-v2/folder-v2.png"],
-  ["stationery-notes-v2", "多款小便签 · 新版", "./assets/stationery-v2/sticky-notes-v2.png"],
-  ["stationery-brushes-v2", "木柄画笔组 · 新版", "./assets/stationery-v2/paint-brushes-v2.png"],
-  ["stationery-palette-v2", "木质调色盘 · 新版", "./assets/stationery-v2/wood-palette-v2.png"],
+  ["starter-id-card", "个人工牌", "./assets/starter/business-card.webp"],
+  ["starter-computer", "电脑", "./assets/starter/computer.webp"],
+  ["starter-camera", "相机", "./assets/starter/camera.webp"],
+  ["starter-folder", "文件夹", "./assets/starter/folder.webp"],
+  ["starter-plush", "玩偶", "./assets/starter/plush-rabbit.webp"],
+  ["starter-palette", "画笔与调色盘", "./assets/starter/palette.webp"],
+  ["starter-notebook", "便签本", "./assets/starter/notebook.webp"],
+  ["stationery-laptop-v2", "贴纸笔记本电脑 · 新版", "./assets/stationery-v2/laptop-stickers-v2.webp"],
+  ["stationery-ruler-v2", "透明刻度尺 · 新版", "./assets/stationery-v2/ruler-v2.webp"],
+  ["stationery-camera-v2", "复古胶片相机 · 新版", "./assets/stationery-v2/camera-v2.webp"],
+  ["stationery-teddy-v2", "棕色泰迪熊 · 新版", "./assets/stationery-v2/teddy-bear-v2.webp"],
+  ["stationery-folder-v2", "A4 文件夹 · 新版", "./assets/stationery-v2/folder-v2.webp"],
+  ["stationery-notes-v2", "多款小便签 · 新版", "./assets/stationery-v2/sticky-notes-v2.webp"],
+  ["stationery-brushes-v2", "木柄画笔组 · 新版", "./assets/stationery-v2/paint-brushes-v2.webp"],
+  ["stationery-palette-v2", "木质调色盘 · 新版", "./assets/stationery-v2/wood-palette-v2.webp"],
 ];
 
 const PROJECT_VERSION = 9;
@@ -580,7 +580,11 @@ function renderElementBody(element, asset, { interactive = false } = {}) {
     return "";
   }
 
-  return `<img class="element-content" src="${asset.dataUrl}" alt="${escapeHtml(getElementName(element, asset))}" draggable="false" />`;
+  const responsive = asset.srcSet
+    ? `srcset="${escapeHtml(asset.srcSet)}" sizes="${escapeHtml(asset.sizes)}" width="${asset.width}" height="${asset.height}"`
+    : "";
+  const priority = ["home-folder", "home-computer", "home-camera"].includes(element.id) ? "high" : "auto";
+  return `<img class="element-content" ${responsive} src="${asset.dataUrl}" loading="eager" decoding="async" fetchpriority="${priority}" alt="${escapeHtml(getElementName(element, asset))}" draggable="false" />`;
 }
 
 function snapshot() {
@@ -1592,7 +1596,7 @@ function renderLegacyFeaturedProjectDetail() {
             </div>
 
             <figure class="project-legacy-full">
-              <img src="./assets/legacy-portfolio-page-12.png" alt="旧版作品集中抖音本地生活运营的线上门店、直播和视频内容创作页面" />
+              <img width="1800" height="1013" decoding="async" srcset="./assets/legacy-portfolio-page-12.w480.webp 480w, ./assets/legacy-portfolio-page-12.w960.webp 960w, ./assets/legacy-portfolio-page-12.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  src="./assets/legacy-portfolio-page-12.w960.webp" alt="旧版作品集中抖音本地生活运营的线上门店、直播和视频内容创作页面" />
               <figcaption>旧版项目过程总览</figcaption>
             </figure>
 
@@ -1602,7 +1606,7 @@ function renderLegacyFeaturedProjectDetail() {
                 <h4>线上门店搭建</h4>
                 <p>完成门店、房型和团购产品配置，建立用户从内容触达到下单核销的基础承接。</p>
                 <div class="project-legacy-crop crop-store">
-                  <img src="./assets/legacy-portfolio-page-12.png" alt="" />
+                  <img width="1800" height="1013" decoding="async" srcset="./assets/legacy-portfolio-page-12.w480.webp 480w, ./assets/legacy-portfolio-page-12.w960.webp 960w, ./assets/legacy-portfolio-page-12.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  src="./assets/legacy-portfolio-page-12.w960.webp" alt="" />
                 </div>
               </article>
               <article>
@@ -1610,7 +1614,7 @@ function renderLegacyFeaturedProjectDetail() {
                 <h4>直播策划与执行</h4>
                 <p>围绕酒店产品设计直播内容、商品节奏和转化节点，并结合后台数据持续复盘。</p>
                 <div class="project-legacy-crop crop-live">
-                  <img src="./assets/legacy-portfolio-page-12.png" alt="" />
+                  <img width="1800" height="1013" decoding="async" srcset="./assets/legacy-portfolio-page-12.w480.webp 480w, ./assets/legacy-portfolio-page-12.w960.webp 960w, ./assets/legacy-portfolio-page-12.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  src="./assets/legacy-portfolio-page-12.w960.webp" alt="" />
                 </div>
               </article>
               <article>
@@ -1618,7 +1622,7 @@ function renderLegacyFeaturedProjectDetail() {
                 <h4>视频内容引流</h4>
                 <p>通过短视频承担种草和流量入口，为直播间与团购产品持续补充有效触达。</p>
                 <div class="project-legacy-crop crop-content">
-                  <img src="./assets/legacy-portfolio-page-12.png" alt="" />
+                  <img width="1800" height="1013" decoding="async" srcset="./assets/legacy-portfolio-page-12.w480.webp 480w, ./assets/legacy-portfolio-page-12.w960.webp 960w, ./assets/legacy-portfolio-page-12.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  src="./assets/legacy-portfolio-page-12.w960.webp" alt="" />
                 </div>
               </article>
             </div>
@@ -1657,8 +1661,8 @@ function renderBundProjectSection(chapterMarker = "PART 01 / 02") {
             </div>
 
             <figure class="project-bund-hero">
-              <img
-                src="./assets/bund-conference/web/booth-front.webp"
+              <img width="972" height="646" decoding="async" srcset="./assets/bund-conference/web/booth-front.w480.webp 480w, ./assets/bund-conference/web/booth-front.w960.webp 960w, ./assets/bund-conference/web/booth-front.webp 972w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
+                src="./assets/bund-conference/web/booth-front.w960.webp"
                 alt="上海外滩大会蚂蚁百宝箱展台正面"
               />
               <figcaption>
@@ -1682,15 +1686,15 @@ function renderBundProjectSection(chapterMarker = "PART 01 / 02") {
 
             <div class="project-bund-gallery project-bund-gallery-scenes">
               <figure class="is-wide">
-                <img
-                  src="./assets/bund-conference/web/booth-wide.webp"
+                <img width="2200" height="1466" decoding="async" srcset="./assets/bund-conference/web/booth-wide.w480.webp 480w, ./assets/bund-conference/web/booth-wide.w960.webp 960w, ./assets/bund-conference/web/booth-wide.webp 2200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
+                  src="./assets/bund-conference/web/booth-wide.w960.webp"
                   alt="上海外滩大会蚂蚁百宝箱展台与活动物料全景"
                 />
                 <figcaption>展台、产品演示屏、互动装置与礼品物料形成完整体验区域。</figcaption>
               </figure>
               <figure>
-                <img
-                  src="./assets/bund-conference/web/booth-crowd.webp"
+                <img width="2200" height="1466" decoding="async" srcset="./assets/bund-conference/web/booth-crowd.w480.webp 480w, ./assets/bund-conference/web/booth-crowd.w960.webp 960w, ./assets/bund-conference/web/booth-crowd.webp 2200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
+                  src="./assets/bund-conference/web/booth-crowd.w960.webp"
                   alt="观众在上海外滩大会蚂蚁百宝箱展台前体验产品"
                 />
                 <figcaption>高峰时段的现场体验与用户引导。</figcaption>
@@ -1721,8 +1725,8 @@ function renderBundProjectSection(chapterMarker = "PART 01 / 02") {
 
             <div class="project-bund-evidence">
               <figure class="project-bund-phone">
-                <img
-                  src="./assets/bund-conference/web/tap-experience.webp"
+                <img width="1000" height="1778" decoding="async" srcset="./assets/bund-conference/web/tap-experience.w480.webp 480w, ./assets/bund-conference/web/tap-experience.w960.webp 960w, ./assets/bund-conference/web/tap-experience.webp 1000w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
+                  src="./assets/bund-conference/web/tap-experience.w960.webp"
                   alt="用户通过支付宝碰一碰进入百宝箱现场打卡页面"
                 />
                 <figcaption>
@@ -1731,8 +1735,8 @@ function renderBundProjectSection(chapterMarker = "PART 01 / 02") {
                 </figcaption>
               </figure>
               <figure class="project-bund-social">
-                <img
-                  src="./assets/bund-conference/web/xiaohongshu-search.webp"
+                <img width="1800" height="1046" decoding="async" srcset="./assets/bund-conference/web/xiaohongshu-search.w480.webp 480w, ./assets/bund-conference/web/xiaohongshu-search.w960.webp 960w, ./assets/bund-conference/web/xiaohongshu-search.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
+                  src="./assets/bund-conference/web/xiaohongshu-search.w960.webp"
                   alt="小红书搜索蚂蚁百宝箱后的现场笔记结果"
                 />
                 <figcaption>
@@ -1766,13 +1770,13 @@ function renderBundNarrativeSection() {
         <p>2026.09 · 蚂蚁百宝箱 · 展台活动统筹</p>
       </div>
       <figure class="project-bund-hero">
-        <img src="./assets/bund-conference/web/booth-front.webp" alt="上海外滩大会蚂蚁百宝箱展台正面" />
+        <img width="972" height="646" decoding="async" srcset="./assets/bund-conference/web/booth-front.w480.webp 480w, ./assets/bund-conference/web/booth-front.w960.webp 960w, ./assets/bund-conference/web/booth-front.webp 972w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  src="./assets/bund-conference/web/booth-front.w960.webp" alt="上海外滩大会蚂蚁百宝箱展台正面" />
         <figcaption>上海外滩大会 · 现场展台</figcaption>
       </figure>
       <p class="case-narrative">负责蚂蚁百宝箱参展活动的策划与运营，从展前内容及物料筹备，到互动玩法设计和现场协作，推动产品展示、用户注册与内容传播。</p>
       <div class="case-story-row">
         <div class="case-story-media case-bund-checklist">
-          <figure><img loading="lazy" src="./assets/bund-conference/web/materials-checklist-color.webp" alt="彩色展前物料清单，列出展台展示、产品资料、宣传物料、互动物料及展区搭建需求" /><figcaption>展前物料筹备清单</figcaption></figure>
+          <figure><img width="2048" height="1888" decoding="async" srcset="./assets/bund-conference/web/materials-checklist-color.w480.webp 480w, ./assets/bund-conference/web/materials-checklist-color.w960.webp 960w, ./assets/bund-conference/web/materials-checklist-color.webp 2048w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/materials-checklist-color.w960.webp" alt="彩色展前物料清单，列出展台展示、产品资料、宣传物料、互动物料及展区搭建需求" /><figcaption>展前物料筹备清单</figcaption></figure>
         </div>
         <div class="case-story-copy">
           <h4>01 确定目标与需求</h4>
@@ -1781,7 +1785,7 @@ function renderBundNarrativeSection() {
       </div>
       <div class="case-story-row">
         <div class="case-story-media case-story-media-scenes case-bund-materials">
-          <figure><img loading="lazy" src="./assets/bund-conference/web/booth-wide.webp" alt="外滩大会展台与活动物料全景" /><figcaption>展台与活动物料</figcaption></figure>
+          <figure><img width="2200" height="1466" decoding="async" srcset="./assets/bund-conference/web/booth-wide.w480.webp 480w, ./assets/bund-conference/web/booth-wide.w960.webp 960w, ./assets/bund-conference/web/booth-wide.webp 2200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/booth-wide.w960.webp" alt="外滩大会展台与活动物料全景" /><figcaption>展台与活动物料</figcaption></figure>
         </div>
         <div class="case-story-copy">
           <h4>02 推进内容与设计</h4>
@@ -1790,8 +1794,8 @@ function renderBundNarrativeSection() {
       </div>
       <div class="case-story-row">
         <div class="case-story-media case-story-media-evidence case-bund-interaction">
-          <figure><img loading="lazy" src="./assets/bund-conference/web/booth-crowd.webp" alt="外滩大会展台前观众体验产品" /><figcaption>现场体验与用户引导</figcaption></figure>
-          <figure><img loading="lazy" src="./assets/bund-conference/web/tap-experience.webp" alt="支付宝碰一碰现场打卡与文案生成页面" /><figcaption>碰一碰 · 现场打卡</figcaption></figure>
+          <figure><img width="2200" height="1466" decoding="async" srcset="./assets/bund-conference/web/booth-crowd.w480.webp 480w, ./assets/bund-conference/web/booth-crowd.w960.webp 960w, ./assets/bund-conference/web/booth-crowd.webp 2200w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/booth-crowd.w960.webp" alt="外滩大会展台前观众体验产品" /><figcaption>现场体验与用户引导</figcaption></figure>
+          <figure><img width="1000" height="1778" decoding="async" srcset="./assets/bund-conference/web/tap-experience.w480.webp 480w, ./assets/bund-conference/web/tap-experience.w960.webp 960w, ./assets/bund-conference/web/tap-experience.webp 1000w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/tap-experience.w960.webp" alt="支付宝碰一碰现场打卡与文案生成页面" /><figcaption>碰一碰 · 现场打卡</figcaption></figure>
         </div>
         <div class="case-story-copy">
           <h4>03 现场互动与执行</h4>
@@ -1800,7 +1804,7 @@ function renderBundNarrativeSection() {
       </div>
       <div class="case-story-row">
         <div class="case-story-media case-story-media-evidence case-bund-results">
-          <figure><img loading="lazy" src="./assets/bund-conference/web/xiaohongshu-search.webp" alt="小红书搜索蚂蚁百宝箱后的现场笔记" /><figcaption>小红书 · 活动内容传播</figcaption></figure>
+          <figure><img width="1800" height="1046" decoding="async" srcset="./assets/bund-conference/web/xiaohongshu-search.w480.webp 480w, ./assets/bund-conference/web/xiaohongshu-search.w960.webp 960w, ./assets/bund-conference/web/xiaohongshu-search.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/xiaohongshu-search.w960.webp" alt="小红书搜索蚂蚁百宝箱后的现场笔记" /><figcaption>小红书 · 活动内容传播</figcaption></figure>
         </div>
         <div class="case-story-copy">
           <h4>04 活动成果</h4>
@@ -1912,9 +1916,9 @@ function renderFeaturedProjectDetail() {
                     media="(max-width: 720px)"
                     srcset="./assets/xiaohongshu-matrix/web/management-overview-mobile.webp"
                   />
-                  <img
+                  <img width="1899" height="841" decoding="async" srcset="./assets/xiaohongshu-matrix/web/management-overview.w480.webp 480w, ./assets/xiaohongshu-matrix/web/management-overview.w960.webp 960w, ./assets/xiaohongshu-matrix/web/management-overview.webp 1899w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                     loading="lazy"
-                    src="./assets/xiaohongshu-matrix/web/management-overview.webp"
+                    src="./assets/xiaohongshu-matrix/web/management-overview.w960.webp"
                     alt="小红书矩阵项目成员、账号归属和发布情况管理后台"
                   />
                 </picture>
@@ -1929,9 +1933,9 @@ function renderFeaturedProjectDetail() {
                     media="(max-width: 720px)"
                     srcset="./assets/xiaohongshu-matrix/web/performance-ranking-mobile.webp"
                   />
-                  <img
+                  <img width="1898" height="819" decoding="async" srcset="./assets/xiaohongshu-matrix/web/performance-ranking.w480.webp 480w, ./assets/xiaohongshu-matrix/web/performance-ranking.w960.webp 960w, ./assets/xiaohongshu-matrix/web/performance-ranking.webp 1898w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                     loading="lazy"
-                    src="./assets/xiaohongshu-matrix/web/performance-ranking.webp"
+                    src="./assets/xiaohongshu-matrix/web/performance-ranking.w960.webp"
                     alt="小红书矩阵项目周度发布、点赞和互动表现排名"
                   />
                 </picture>
@@ -1961,49 +1965,49 @@ function renderFeaturedProjectDetail() {
             </div>
             <div class="project-matrix-accounts">
               <figure>
-                <img
+                <img width="1147" height="829" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-food.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-food.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-food.webp 1147w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-food.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-food.w960.webp"
                   alt="餐饮美食方向的小红书矩阵账号主页"
                 />
                 <figcaption><span>餐饮美食</span><p>围绕菜品教程与轻量漫画建立统一视觉记忆。</p></figcaption>
               </figure>
               <figure>
-                <img
+                <img width="1159" height="837" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-character.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-character.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-character.webp 1159w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-character.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-character.w960.webp"
                   alt="人物角色设定方向的小红书矩阵账号主页"
                 />
                 <figcaption><span>人物设定</span><p>以角色卡、立绘和设定资料服务二次元兴趣人群。</p></figcaption>
               </figure>
               <figure>
-                <img
+                <img width="1158" height="826" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-game.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-game.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-game.webp 1158w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-game.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-game.w960.webp"
                   alt="游戏与AIGC视觉方向的小红书矩阵账号主页"
                 />
                 <figcaption><span>游戏与 AIGC</span><p>结合热点 IP、角色创作和高完成度视觉内容。</p></figcaption>
               </figure>
               <figure>
-                <img
+                <img width="1169" height="813" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-travel.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-travel.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-travel.webp 1169w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-travel.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-travel.w960.webp"
                   alt="小新到处跑的小红书账号主页与旅行场景插画作品"
                 />
                 <figcaption><span>旅行插画</span><p>小新到处跑 · 旅行场景与角色插画。</p></figcaption>
               </figure>
               <figure>
-                <img
+                <img width="1153" height="820" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-history.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-history.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-history.webp 1153w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-history.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-history.w960.webp"
                   alt="历史科普方向的小红书矩阵账号主页"
                 />
                 <figcaption><span>历史科普</span><p>用漫画叙事和信息图降低历史内容的阅读门槛。</p></figcaption>
               </figure>
               <figure class="is-wide">
-                <img
+                <img width="1146" height="826" decoding="async" srcset="./assets/xiaohongshu-matrix/web/account-ai-tools.w480.webp 480w, ./assets/xiaohongshu-matrix/web/account-ai-tools.w960.webp 960w, ./assets/xiaohongshu-matrix/web/account-ai-tools.webp 1146w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"
                   loading="lazy"
-                  src="./assets/xiaohongshu-matrix/web/account-ai-tools.webp"
+                  src="./assets/xiaohongshu-matrix/web/account-ai-tools.w960.webp"
                   alt="AI提示词与工具教程方向的小红书矩阵账号主页"
                 />
                 <figcaption><span>AI 工具</span><p>围绕可直接复用的提示词与案例，建立实用型内容栏目。</p></figcaption>
@@ -2094,7 +2098,7 @@ function renderActivityProjectDetail() {
               <h3>小小视光师<br />亲子体验活动</h3>
             </div>
             <figure class="case-media-item">
-              <img loading="lazy" src="./assets/activity-cases/optometrist-event.webp" alt="小小视光师亲子体验活动现场合影" />
+              <img width="1184" height="932" decoding="async" srcset="./assets/activity-cases/optometrist-event.w480.webp 480w, ./assets/activity-cases/optometrist-event.w960.webp 960w, ./assets/activity-cases/optometrist-event.webp 1184w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/optometrist-event.w960.webp" alt="小小视光师亲子体验活动现场合影" />
               <figcaption>小小视光师 · 现场合影</figcaption>
             </figure>
             <p class="case-narrative">围绕儿童护眼知识体验与用户信息收集，参与面向 <strong>40+ 组家庭</strong>的“小小视光师”活动。我负责任务地图与集章规则策划，将五项体验、集章和礼品兑换串联起来，并完成物料准备、签到引导、任务卡发放及现场集章管理。活动结束后，将收集的用户信息交由眼镜业务团队跟进。</p>
@@ -2106,7 +2110,7 @@ function renderActivityProjectDetail() {
               <h3>酒店模特大赛<br />接待与现场执行</h3>
             </div>
             <figure class="case-media-item">
-              <img loading="lazy" src="./assets/activity-cases/model-contest-event.webp" alt="酒店模特大赛参赛人员现场合影" />
+              <img width="984" height="1052" decoding="async" srcset="./assets/activity-cases/model-contest-event.w480.webp 480w, ./assets/activity-cases/model-contest-event.w960.webp 960w, ./assets/activity-cases/model-contest-event.webp 984w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/model-contest-event.w960.webp" alt="酒店模特大赛参赛人员现场合影" />
               <figcaption>酒店模特大赛 · 参赛人员</figcaption>
             </figure>
             <p class="case-narrative">在约 <strong>300 人规模</strong>的酒店模特赛事中，我负责现场直播、活动拍摄与宣传素材采集，同时承担参赛人员用餐引导及餐费管理，并与音响、直播和后勤人员协同完成现场工作，为赛事记录、后续宣传和用餐服务提供支持。</p>
@@ -2120,7 +2124,7 @@ function renderActivityProjectDetail() {
             </div>
             <div class="portfolio-story-grid">
               <figure class="case-media-item case-media-item-landscape">
-                <img loading="lazy" src="./assets/activity-cases/salon-event.webp" alt="绘画体验活动现场，参与者围桌创作" />
+                <img width="1184" height="932" decoding="async" srcset="./assets/activity-cases/salon-event.w480.webp 480w, ./assets/activity-cases/salon-event.w960.webp 960w, ./assets/activity-cases/salon-event.webp 1184w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/salon-event.w960.webp" alt="绘画体验活动现场，参与者围桌创作" />
                 <figcaption>绘画体验 · 现场记录</figcaption>
               </figure>
               <div class="project-story-copy">
@@ -2140,23 +2144,23 @@ function renderActivityProjectDetail() {
             </div>
             <div class="case-media-grid case-media-grid-activity">
               <figure class="case-media-item">
-                <img loading="lazy" src="./assets/activity-cases/conference-reception.webp" alt="会议护眼服务现场记录" />
+                <img width="824" height="1052" decoding="async" srcset="./assets/activity-cases/conference-reception.w480.webp 480w, ./assets/activity-cases/conference-reception.webp 824w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/conference-reception.webp" alt="会议护眼服务现场记录" />
                 <figcaption>会议服务 · 现场记录</figcaption>
               </figure>
               <figure class="case-media-item">
-                <img loading="lazy" src="./assets/activity-cases/hotel-member-poster.webp" alt="酒店会员权益主题海报" />
+                <img width="680" height="960" decoding="async" srcset="./assets/activity-cases/hotel-member-poster.w480.webp 480w, ./assets/activity-cases/hotel-member-poster.webp 680w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/hotel-member-poster.webp" alt="酒店会员权益主题海报" />
                 <figcaption>会员权益 · 主题海报</figcaption>
               </figure>
               <figure class="case-media-item">
-                <img loading="lazy" src="./assets/activity-cases/hotel-day2-poster.webp" alt="酒店周边游玩攻略海报" />
+                <img width="730" height="950" decoding="async" srcset="./assets/activity-cases/hotel-day2-poster.w480.webp 480w, ./assets/activity-cases/hotel-day2-poster.webp 730w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/hotel-day2-poster.webp" alt="酒店周边游玩攻略海报" />
                 <figcaption>住客内容 · 游玩攻略</figcaption>
               </figure>
               <figure class="case-media-item">
-                <img loading="lazy" src="./assets/activity-cases/hotel-member-day-poster.webp" alt="酒店会员日活动海报" />
+                <img width="740" height="966" decoding="async" srcset="./assets/activity-cases/hotel-member-day-poster.w480.webp 480w, ./assets/activity-cases/hotel-member-day-poster.webp 740w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/hotel-member-day-poster.webp" alt="酒店会员日活动海报" />
                 <figcaption>会员日 · 招募海报</figcaption>
               </figure>
               <figure class="case-media-item">
-                <img loading="lazy" src="./assets/activity-cases/hotel-benefits.webp" alt="酒店会员福利说明物料" />
+                <img width="676" height="960" decoding="async" srcset="./assets/activity-cases/hotel-benefits.w480.webp 480w, ./assets/activity-cases/hotel-benefits.webp 676w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/activity-cases/hotel-benefits.webp" alt="酒店会员福利说明物料" />
                 <figcaption>会员体系 · 权益说明</figcaption>
               </figure>
             </div>
@@ -2268,9 +2272,9 @@ function renderContentProjectDetail() {
                   aria-label="查看蚂蚁百宝箱 Tbox 微信公众号文章"
                 >
                   <span class="ant-channel-action">查看文章 ↗</span>
-                  <img
+                  <img width="1440" height="2560" decoding="async" srcset="./assets/content-cases/ant-wechat-service-account.w480.webp 480w, ./assets/content-cases/ant-wechat-service-account.w960.webp 960w, ./assets/content-cases/ant-wechat-service-account.webp 1440w" sizes="(max-width: 720px) 32vw, 260px"
                     loading="lazy"
-                    src="./assets/content-cases/ant-wechat-service-account.png"
+                    src="./assets/content-cases/ant-wechat-service-account.w960.webp"
                     alt="蚂蚁百宝箱 Tbox 微信服务号主页"
                   />
                   <figcaption><span>微信公众号</span><strong>蚂蚁百宝箱 Tbox 服务号</strong></figcaption>
@@ -2285,9 +2289,9 @@ function renderContentProjectDetail() {
                   aria-label="访问蚂蚁百宝箱小红书品牌账号"
                 >
                   <span class="ant-channel-action">访问账号 ↗</span>
-                  <img
+                  <img width="1440" height="2560" decoding="async" srcset="./assets/content-cases/ant-xhs-main-account.w480.webp 480w, ./assets/content-cases/ant-xhs-main-account.w960.webp 960w, ./assets/content-cases/ant-xhs-main-account.webp 1440w" sizes="(max-width: 720px) 32vw, 260px"
                     loading="lazy"
-                    src="./assets/content-cases/ant-xhs-main-account.png"
+                    src="./assets/content-cases/ant-xhs-main-account.w960.webp"
                     alt="蚂蚁百宝箱小红书品牌账号主页"
                   />
                   <figcaption><span>小红书</span><strong>蚂蚁百宝箱品牌账号</strong></figcaption>
@@ -2302,9 +2306,9 @@ function renderContentProjectDetail() {
                   aria-label="访问 AI 动漫垂类小红书账号"
                 >
                   <span class="ant-channel-action">访问账号 ↗</span>
-                  <img
+                  <img width="1440" height="2560" decoding="async" srcset="./assets/content-cases/ant-xhs-anime-account.w480.webp 480w, ./assets/content-cases/ant-xhs-anime-account.w960.webp 960w, ./assets/content-cases/ant-xhs-anime-account.webp 1440w" sizes="(max-width: 720px) 32vw, 260px"
                     loading="lazy"
-                    src="./assets/content-cases/ant-xhs-anime-account.png"
+                    src="./assets/content-cases/ant-xhs-anime-account.w960.webp"
                     alt="宝藏小姐姐玩转 AI 动漫小红书账号主页"
                   />
                   <figcaption><span>小红书</span><strong>AI 动漫垂类内容账号</strong></figcaption>
@@ -2326,8 +2330,8 @@ function renderContentProjectDetail() {
             </div>
             <div class="ai-case-gallery">
               <article>
-                <a href="./assets/content-cases/ai-wechat-layout-case.png" target="_blank" rel="noopener noreferrer" aria-label="查看公众号排版提效案例原图">
-                  <img loading="lazy" src="./assets/content-cases/ai-wechat-layout-case.png" alt="公众号排版提效案例图，展示 AI 基础排版与人工品牌规范核对流程" />
+                <a href="./assets/content-cases/ai-wechat-layout-case.webp" target="_blank" rel="noopener noreferrer" aria-label="查看公众号排版提效案例原图">
+                  <img width="2048" height="1152" decoding="async" srcset="./assets/content-cases/ai-wechat-layout-case.w480.webp 480w, ./assets/content-cases/ai-wechat-layout-case.w960.webp 960w, ./assets/content-cases/ai-wechat-layout-case.webp 2048w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/ai-wechat-layout-case.w960.webp" alt="公众号排版提效案例图，展示 AI 基础排版与人工品牌规范核对流程" />
                 </a>
                 <div>
                   <span>WECHAT</span>
@@ -2337,8 +2341,8 @@ function renderContentProjectDetail() {
                 </div>
               </article>
               <article>
-                <a href="./assets/content-cases/ai-xhs-content-case.png" target="_blank" rel="noopener noreferrer" aria-label="查看小红书图文生成案例原图">
-                  <img loading="lazy" src="./assets/content-cases/ai-xhs-content-case.png" alt="小红书图文生成案例图，展示从选题和核心信息到笔记文案与配图初稿的流程" />
+                <a href="./assets/content-cases/ai-xhs-content-case.webp" target="_blank" rel="noopener noreferrer" aria-label="查看小红书图文生成案例原图">
+                  <img width="2048" height="1152" decoding="async" srcset="./assets/content-cases/ai-xhs-content-case.w480.webp 480w, ./assets/content-cases/ai-xhs-content-case.w960.webp 960w, ./assets/content-cases/ai-xhs-content-case.webp 2048w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/ai-xhs-content-case.w960.webp" alt="小红书图文生成案例图，展示从选题和核心信息到笔记文案与配图初稿的流程" />
                 </a>
                 <div>
                   <span>XIAOHONGSHU</span>
@@ -2348,8 +2352,8 @@ function renderContentProjectDetail() {
                 </div>
               </article>
               <article>
-                <a href="./assets/content-cases/ai-merch-design-case.png" target="_blank" rel="noopener noreferrer" aria-label="查看周边设计提效案例原图">
-                  <img loading="lazy" src="./assets/content-cases/ai-merch-design-case.png" alt="周边设计提效案例图，展示 AI 初稿和 Lovart 位图转矢量的设计流程" />
+                <a href="./assets/content-cases/ai-merch-design-case.webp" target="_blank" rel="noopener noreferrer" aria-label="查看周边设计提效案例原图">
+                  <img width="2048" height="1152" decoding="async" srcset="./assets/content-cases/ai-merch-design-case.w480.webp 480w, ./assets/content-cases/ai-merch-design-case.w960.webp 960w, ./assets/content-cases/ai-merch-design-case.webp 2048w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/ai-merch-design-case.w960.webp" alt="周边设计提效案例图，展示 AI 初稿和 Lovart 位图转矢量的设计流程" />
                 </a>
                 <div>
                   <span>MERCH DESIGN</span>
@@ -2380,27 +2384,27 @@ function renderContentProjectDetail() {
             </div>
             <div class="case-media-grid case-media-grid-accounts">
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/hotel-xhs-account.webp" alt="祺悦酒店小红书账号页面" />
+                <img width="658" height="1170" decoding="async" srcset="./assets/content-cases/hotel-xhs-account.w480.webp 480w, ./assets/content-cases/hotel-xhs-account.webp 658w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/hotel-xhs-account.webp" alt="祺悦酒店小红书账号页面" />
                 <figcaption>祺悦酒店 · 小红书</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/hotel-douyin-account.webp" alt="杭州栖悦西湖文化酒店抖音账号页面" />
+                <img width="740" height="1380" decoding="async" srcset="./assets/content-cases/hotel-douyin-account.w480.webp 480w, ./assets/content-cases/hotel-douyin-account.webp 740w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/hotel-douyin-account.webp" alt="杭州栖悦西湖文化酒店抖音账号页面" />
                 <figcaption>西湖文化酒店 · 抖音</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/resort-douyin-account.webp" alt="千岛湖祺悦度假村抖音账号页面" />
+                <img width="770" height="1480" decoding="async" srcset="./assets/content-cases/resort-douyin-account.w480.webp 480w, ./assets/content-cases/resort-douyin-account.webp 770w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/resort-douyin-account.webp" alt="千岛湖祺悦度假村抖音账号页面" />
                 <figcaption>千岛湖度假村 · 抖音</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/equestrian-douyin-account.webp" alt="杭州马会俱乐部抖音账号页面" />
+                <img width="890" height="1640" decoding="async" srcset="./assets/content-cases/equestrian-douyin-account.w480.webp 480w, ./assets/content-cases/equestrian-douyin-account.webp 890w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/equestrian-douyin-account.webp" alt="杭州马会俱乐部抖音账号页面" />
                 <figcaption>杭州马会俱乐部 · 抖音</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-article">
-                <img loading="lazy" src="./assets/content-cases/article-hotel-miniprogram.webp" alt="祺悦酒店小程序上线公众号文章页面" />
+                <img width="670" height="1380" decoding="async" srcset="./assets/content-cases/article-hotel-miniprogram.w480.webp 480w, ./assets/content-cases/article-hotel-miniprogram.webp 670w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/article-hotel-miniprogram.webp" alt="祺悦酒店小程序上线公众号文章页面" />
                 <figcaption>产品上线 · 公众号文章</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-article">
-                <img loading="lazy" src="./assets/content-cases/article-seasonal-story.webp" alt="祺悦酒店春日主题公众号文章页面" />
+                <img width="714" height="1380" decoding="async" srcset="./assets/content-cases/article-seasonal-story.w480.webp 480w, ./assets/content-cases/article-seasonal-story.webp 714w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/article-seasonal-story.webp" alt="祺悦酒店春日主题公众号文章页面" />
                 <figcaption>节气内容 · 品牌文章</figcaption>
               </figure>
             </div>
@@ -2414,7 +2418,7 @@ function renderContentProjectDetail() {
             </div>
             <figure>
               <a href="./assets/content-cases/local-life-overview.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看直播后台流量来源与转化截图">
-                <img loading="lazy" src="./assets/content-cases/local-life-overview.webp" alt="酒店抖音本地生活后台，展示流量来源与成交路径" />
+                <img width="852" height="520" decoding="async" srcset="./assets/content-cases/local-life-overview.w480.webp 480w, ./assets/content-cases/local-life-overview.webp 852w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/local-life-overview.webp" alt="酒店抖音本地生活后台，展示流量来源与成交路径" />
               </a>
               <figcaption>直播后台 · 流量来源与成交路径</figcaption>
             </figure>
@@ -2422,19 +2426,19 @@ function renderContentProjectDetail() {
             <div class="case-local-life-evidence" aria-label="门店搭建、直播执行和视频引流过程截图，点击图片可放大查看">
               <figure>
                 <a href="./assets/content-cases/local-life-store.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看线上门店及团购商品截图">
-                  <img loading="lazy" src="./assets/content-cases/local-life-store.webp" alt="酒店抖音线上门店中的客房套餐与团购商品列表" />
+                  <img width="435" height="805" decoding="async" srcset="./assets/content-cases/local-life-store.webp 435w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/local-life-store.webp" alt="酒店抖音线上门店中的客房套餐与团购商品列表" />
                 </a>
                 <figcaption>门店搭建 · 团购商品上架</figcaption>
               </figure>
               <figure>
                 <a href="./assets/content-cases/local-life-live.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看直播阶段后台数据截图">
-                  <img loading="lazy" src="./assets/content-cases/local-life-live.webp" alt="直播阶段后台记录，展示直播成交与流量转化数据" />
+                  <img width="562" height="736" decoding="async" srcset="./assets/content-cases/local-life-live.w480.webp 480w, ./assets/content-cases/local-life-live.webp 562w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/local-life-live.webp" alt="直播阶段后台记录，展示直播成交与流量转化数据" />
                 </a>
                 <figcaption>直播执行 · 阶段后台记录</figcaption>
               </figure>
               <figure>
                 <a href="./assets/content-cases/local-life-video.webp" target="_blank" rel="noopener noreferrer" aria-label="放大查看视频引流阶段后台数据截图">
-                  <img loading="lazy" src="./assets/content-cases/local-life-video.webp" alt="短视频阶段后台记录，展示内容播放与视频成交数据" />
+                  <img width="686" height="587" decoding="async" srcset="./assets/content-cases/local-life-video.w480.webp 480w, ./assets/content-cases/local-life-video.webp 686w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/local-life-video.webp" alt="短视频阶段后台记录，展示内容播放与视频成交数据" />
                 </a>
                 <figcaption>视频引流 · 内容播放与成交</figcaption>
               </figure>
@@ -2456,23 +2460,23 @@ function renderContentProjectDetail() {
             </div>
             <div class="case-media-grid case-media-grid-content">
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/shang-xhs-profile.png" alt="商商查小红书账号主页" />
+                <img width="1440" height="2560" decoding="async" srcset="./assets/content-cases/shang-xhs-profile.w480.webp 480w, ./assets/content-cases/shang-xhs-profile.w960.webp 960w, ./assets/content-cases/shang-xhs-profile.webp 1440w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/shang-xhs-profile.w960.webp" alt="商商查小红书账号主页" />
                 <figcaption>小红书 · 商商查主页</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-phone">
-                <img loading="lazy" src="./assets/content-cases/shang-douyin-profile.png" alt="商商查小助手抖音账号主页" />
+                <img width="1440" height="2560" decoding="async" srcset="./assets/content-cases/shang-douyin-profile.w480.webp 480w, ./assets/content-cases/shang-douyin-profile.w960.webp 960w, ./assets/content-cases/shang-douyin-profile.webp 1440w" sizes="(max-width: 720px) 32vw, 260px"  loading="lazy" src="./assets/content-cases/shang-douyin-profile.w960.webp" alt="商商查小助手抖音账号主页" />
                 <figcaption>抖音 · 商商查小助手</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-wide case-media-item-platform">
-                <img loading="lazy" src="./assets/content-cases/shang-toutiao-dashboard.jpg" alt="商商查头条号内容后台及单篇文章曝光阅读数据" />
+                <img width="1858" height="550" decoding="async" srcset="./assets/content-cases/shang-toutiao-dashboard.w480.webp 480w, ./assets/content-cases/shang-toutiao-dashboard.w960.webp 960w, ./assets/content-cases/shang-toutiao-dashboard.webp 1858w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/shang-toutiao-dashboard.w960.webp" alt="商商查头条号内容后台及单篇文章曝光阅读数据" />
                 <figcaption>头条号 · 内容后台与单篇数据</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-wide case-media-item-platform">
-                <img loading="lazy" src="./assets/content-cases/shang-sohu-dashboard.jpg" alt="商商查搜狐号内容后台及文章阅读数据" />
+                <img width="1852" height="495" decoding="async" srcset="./assets/content-cases/shang-sohu-dashboard.w480.webp 480w, ./assets/content-cases/shang-sohu-dashboard.w960.webp 960w, ./assets/content-cases/shang-sohu-dashboard.webp 1852w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/shang-sohu-dashboard.w960.webp" alt="商商查搜狐号内容后台及文章阅读数据" />
                 <figcaption>搜狐号 · 内容后台与文章阅读</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-wide case-media-item-platform">
-                <img loading="lazy" src="./assets/content-cases/shang-douyin-dashboard.jpg" alt="商商查抖音创作者中心作品后台及单篇播放数据" />
+                <img width="1206" height="564" decoding="async" srcset="./assets/content-cases/shang-douyin-dashboard.w480.webp 480w, ./assets/content-cases/shang-douyin-dashboard.w960.webp 960w, ./assets/content-cases/shang-douyin-dashboard.webp 1206w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/shang-douyin-dashboard.w960.webp" alt="商商查抖音创作者中心作品后台及单篇播放数据" />
                 <figcaption>抖音 · 创作者中心与作品数据</figcaption>
               </figure>
             </div>
@@ -2483,7 +2487,7 @@ function renderContentProjectDetail() {
             <div class="shang-platform-results" aria-label="商商查多平台内容运营成果">
               <article>
                 <div class="shang-platform-label">
-                  <img loading="lazy" src="./assets/content-cases/logo-toutiao.png" alt="" />
+                  <img width="256" height="256" decoding="async" srcset="./assets/content-cases/logo-toutiao.webp 256w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/logo-toutiao.webp" alt="" />
                   <span>头条号</span>
                 </div>
                 <strong>千万+</strong>
@@ -2495,7 +2499,7 @@ function renderContentProjectDetail() {
               </article>
               <article>
                 <div class="shang-platform-label">
-                  <img loading="lazy" src="./assets/content-cases/logo-sohu.png" alt="" />
+                  <img width="256" height="256" decoding="async" srcset="./assets/content-cases/logo-sohu.webp 256w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/logo-sohu.webp" alt="" />
                   <span>搜狐号</span>
                 </div>
                 <strong>千万+</strong>
@@ -2506,7 +2510,7 @@ function renderContentProjectDetail() {
               </article>
               <article>
                 <div class="shang-platform-label">
-                  <img loading="lazy" src="./assets/content-cases/logo-xueqiu.png" alt="" />
+                  <img width="256" height="256" decoding="async" srcset="./assets/content-cases/logo-xueqiu.webp 256w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/logo-xueqiu.webp" alt="" />
                   <span>雪球</span>
                 </div>
                 <strong>百万+</strong>
@@ -2517,7 +2521,7 @@ function renderContentProjectDetail() {
               </article>
               <article>
                 <div class="shang-platform-label">
-                  <img loading="lazy" src="./assets/content-cases/logo-douyin.png" alt="" />
+                  <img width="256" height="256" decoding="async" srcset="./assets/content-cases/logo-douyin.webp 256w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/content-cases/logo-douyin.webp" alt="" />
                   <span>抖音</span>
                 </div>
                 <strong>百万+</strong>
@@ -2641,11 +2645,11 @@ function renderGrowthProjectDetail() {
             </div>
             <div class="case-media-grid case-media-grid-content">
               <figure class="case-media-item case-media-item-landscape">
-                <img loading="lazy" src="./assets/xiaohongshu-matrix/web/management-overview.webp" alt="小红书矩阵成员与账号管理后台" />
+                <img width="1899" height="841" decoding="async" srcset="./assets/xiaohongshu-matrix/web/management-overview.w480.webp 480w, ./assets/xiaohongshu-matrix/web/management-overview.w960.webp 960w, ./assets/xiaohongshu-matrix/web/management-overview.webp 1899w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/xiaohongshu-matrix/web/management-overview.w960.webp" alt="小红书矩阵成员与账号管理后台" />
                 <figcaption>协作管理 · 成员、账号与发布进度</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-landscape">
-                <img loading="lazy" src="./assets/xiaohongshu-matrix/web/performance-ranking.webp" alt="小红书矩阵内容表现排名后台" />
+                <img width="1898" height="819" decoding="async" srcset="./assets/xiaohongshu-matrix/web/performance-ranking.w480.webp 480w, ./assets/xiaohongshu-matrix/web/performance-ranking.w960.webp 960w, ./assets/xiaohongshu-matrix/web/performance-ranking.webp 1898w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/xiaohongshu-matrix/web/performance-ranking.w960.webp" alt="小红书矩阵内容表现排名后台" />
                 <figcaption>数据筛选 · 互动表现与投流判断</figcaption>
               </figure>
             </div>
@@ -2721,11 +2725,11 @@ function renderGrowthProjectDetail() {
             </div>
             <div class="case-media-grid case-media-grid-content">
               <figure class="case-media-item case-media-item-landscape">
-                <img loading="lazy" src="./assets/bund-conference/web/tap-experience.webp" alt="上海外滩大会碰一碰产品体验现场" />
+                <img width="1000" height="1778" decoding="async" srcset="./assets/bund-conference/web/tap-experience.w480.webp 480w, ./assets/bund-conference/web/tap-experience.w960.webp 960w, ./assets/bund-conference/web/tap-experience.webp 1000w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/tap-experience.w960.webp" alt="上海外滩大会碰一碰产品体验现场" />
                 <figcaption>线下转化 · 产品体验与注册引导</figcaption>
               </figure>
               <figure class="case-media-item case-media-item-landscape">
-                <img loading="lazy" src="./assets/bund-conference/web/xiaohongshu-search.webp" alt="上海外滩大会小红书内容传播结果" />
+                <img width="1800" height="1046" decoding="async" srcset="./assets/bund-conference/web/xiaohongshu-search.w480.webp 480w, ./assets/bund-conference/web/xiaohongshu-search.w960.webp 960w, ./assets/bund-conference/web/xiaohongshu-search.webp 1800w" sizes="(max-width: 720px) 92vw, (max-width: 1200px) 60vw, 900px"  loading="lazy" src="./assets/bund-conference/web/xiaohongshu-search.w960.webp" alt="上海外滩大会小红书内容传播结果" />
                 <figcaption>内容外溢 · 社交分享与搜索沉淀</figcaption>
               </figure>
             </div>
@@ -3551,7 +3555,7 @@ async function initialize() {
 async function initializePublished() {
   document.body.classList.add("portfolio-public");
   app.replaceChildren();
-  const response = await fetch(`${import.meta.env.BASE_URL}home-snapshot.json`);
+  const response = await fetch(`${import.meta.env.BASE_URL}home-snapshot.json?v=0e2ae82885c6`, { cache: "no-cache" });
   if (!response.ok) throw new Error("首页资料加载失败，请刷新页面");
   const snapshot = await response.json();
   if (snapshot.format !== "portfolio-home-snapshot" || !snapshot.home || !Array.isArray(snapshot.assets)) {
