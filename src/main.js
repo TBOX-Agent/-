@@ -52,13 +52,13 @@ const HOME_INTRO_METRICS = {
 const HOME_INTRO_DURATION_MS = 2050;
 const PORTFOLIO_SECTIONS = [
   ["01", "重点项目", "page-featured"],
-  ["02", "活动策划", "page-events"],
-  ["03", "内容运营", "page-content"],
+  ["02", "内容作品", "page-content"],
+  ["03", "活动策划与执行", "page-events"],
   ["04", "关于我", "page-about"],
 ];
 const HOME_SECTION_LABELS = {
   "page-featured": "精选项目",
-  "page-events": "活动策划",
+  "page-events": "活动策划与执行",
   "page-content": "内容作品",
   "page-about": "关于我",
 };

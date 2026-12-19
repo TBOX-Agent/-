@@ -27,6 +27,7 @@ body.portfolio-public { margin: 0; min-width: 280px; background: #fff; }
 .portfolio-public .badge-nav-row b { font-size: min(8cqw, 4.5cqh); }
 .portfolio-public .badge-nav-row span { font-size: min(8.5cqw, 5cqh); }
 .portfolio-public .badge-nav-row i { font-size: min(10cqw, 5cqh); }
+.portfolio-public .badge-nav-row[data-preview-page-id="page-events"] span { font-size: min(7.5cqw, 4.4cqh); white-space: nowrap; }
 .portfolio-public .preview-actions button {
   display: inline-flex;
   align-items: center;

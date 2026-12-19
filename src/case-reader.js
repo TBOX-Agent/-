@@ -3,7 +3,7 @@ import { setupPlayfulReader } from "./playful-motion.js";
 
 const SECTION_NAMES = {
   "page-featured": "重点项目",
-  "page-events": "活动策划",
+  "page-events": "活动策划与执行",
   "page-content": "内容运营",
 };
 
