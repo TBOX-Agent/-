@@ -3555,9 +3555,16 @@ async function initialize() {
 async function initializePublished() {
   document.body.classList.add("portfolio-public");
   app.replaceChildren();
-  const response = await fetch(`${import.meta.env.BASE_URL}home-snapshot.json?v=0e2ae82885c6`, { cache: "no-cache" });
-  if (!response.ok) throw new Error("首页资料加载失败，请刷新页面");
-  const snapshot = await response.json();
+  const embeddedHome = document.getElementById("portfolio-home-data");
+  let snapshot;
+  if (embeddedHome) {
+    snapshot = JSON.parse(embeddedHome.textContent);
+    embeddedHome.remove();
+  } else {
+    const response = await fetch(`${import.meta.env.BASE_URL}home-snapshot.json?v=0e2ae82885c6`, { cache: "no-cache" });
+    if (!response.ok) throw new Error("首页资料加载失败，请刷新页面");
+    snapshot = await response.json();
+  }
   if (snapshot.format !== "portfolio-home-snapshot" || !snapshot.home || !Array.isArray(snapshot.assets)) {
     throw new Error("首页资料格式不正确");
   }
@@ -3571,6 +3578,8 @@ async function initializePublished() {
   home.setAttribute("role", "main");
   home.setAttribute("aria-label", "梁丽月作品集首页");
   home.querySelector("[data-close-preview]")?.remove();
+  setupPublishedImageWarmup(home);
+  setupPublishedHomeImageUpgrades(home);
   const syncRoute = () => {
     syncingPublicRoute = true;
     try {
@@ -3587,6 +3596,71 @@ async function initializePublished() {
     if (event.key === "Escape" && projectDetailOpen) closeProjectDetail();
   });
   syncRoute();
+}
+
+function setupPublishedHomeImageUpgrades(home) {
+  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
+  const queue = project.assets.filter((asset) => asset.upgradeSrc);
+  const worker = async () => {
+    while (queue.length) {
+      const asset = queue.shift();
+      const element = project.pages[0].elements.find((item) => item.assetId === asset.id);
+      const img = home.querySelector(`[data-home-element-id="${element.id}"] img`);
+      if (!img) continue;
+      const next = new Image();
+      next.fetchPriority = "low";
+      next.decoding = "async";
+      next.sizes = asset.sizes;
+      next.srcset = asset.upgradeSrcSet;
+      next.src = asset.upgradeSrc;
+      try {
+        await next.decode();
+        // Keep the complete inline image visible until the sharper version is ready.
+        img.sizes = asset.sizes;
+        img.srcset = asset.upgradeSrcSet;
+        img.src = asset.upgradeSrc;
+      } catch { /* The embedded preview remains usable on a failed connection. */ }
+    }
+  };
+  setTimeout(() => {
+    if ("requestIdleCallback" in window) requestIdleCallback(() => { worker(); worker(); }, { timeout: 2000 });
+    else { worker(); worker(); }
+  }, 750);
+}
+
+function setupPublishedImageWarmup(home) {
+  const embeddedHints = document.getElementById("portfolio-image-hints");
+  if (!embeddedHints || navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
+  const hints = JSON.parse(embeddedHints.textContent);
+  embeddedHints.remove();
+  const warmed = new Set();
+  const pending = new Set();
+  let hoverTimer;
+  const prepare = (id) => {
+    if (!hints[id] || warmed.has(id)) return;
+    warmed.add(id);
+    hints[id].forEach((hint) => {
+      const image = new Image();
+      image.decoding = "async";
+      image.fetchPriority = "low";
+      image.sizes = hint.sizes;
+      image.srcset = hint.srcSet;
+      image.src = hint.src;
+      pending.add(image);
+      image.decode().catch(() => {}).finally(() => pending.delete(image));
+    });
+  };
+  const targetId = (event) => {
+    const target = event.target.closest?.("[data-preview-page-id], [data-focus-object-page-id]");
+    return target?.dataset.previewPageId || target?.dataset.focusObjectPageId;
+  };
+  home.addEventListener("pointerover", (event) => {
+    clearTimeout(hoverTimer);
+    const id = targetId(event);
+    if (id) hoverTimer = setTimeout(() => prepare(id), 100);
+  });
+  home.addEventListener("focusin", (event) => prepare(targetId(event)));
+  home.addEventListener("pointerdown", (event) => prepare(targetId(event)), { passive: true });
 }
 
 (IS_PUBLISHED ? initializePublished() : initialize()).catch((error) => {

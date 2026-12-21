@@ -248,8 +248,29 @@ export function setupCaseReader(overlay, pageId) {
 
 export function setupPortfolioImageMotion(overlay, scroller) {
   const images = [...overlay.querySelectorAll("img")];
+  const previewData = document.getElementById("portfolio-image-previews");
+  const previews = previewData ? JSON.parse(previewData.textContent) : {};
+  images.forEach((img) => {
+    const source = [...(img.closest("picture")?.querySelectorAll("source") || [])]
+      .find((item) => !item.media || matchMedia(item.media).matches);
+    const key = (source?.getAttribute("srcset")?.split(/[,\s]/)[0] || img.getAttribute("src"))
+      ?.replace(/\.w\d+(?=\.webp$)/, "");
+    const preview = previews[key];
+    if (!img.complete && preview) {
+      img.style.backgroundImage = `url("${preview.dataUrl}")`;
+      img.style.aspectRatio = `${preview.width} / ${preview.height}`;
+      img.classList.add("case-has-preview");
+    }
+  });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const settle = (img) => {
+    const clearPreview = () => {
+      img.style.removeProperty("background-image");
+      img.style.removeProperty("aspect-ratio");
+      img.classList.remove("case-has-preview");
+    };
+    if (img.naturalWidth) clearPreview();
+    else if (img.classList.contains("case-has-preview")) img.addEventListener("load", clearPreview, { once: true });
     img.classList.remove("case-image-pending", "case-image-entering");
     img.classList.add("case-image-ready");
   };
@@ -258,14 +279,25 @@ export function setupPortfolioImageMotion(overlay, scroller) {
     images.forEach(settle);
     return;
   }
-  // A one-time entrance should finish after scrolling stops; use an observer
-  // rather than tying animation progress to the scroll position.
+  // Decode nearby images ahead of scrolling, while hidden cases stay deferred.
+  const preload = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach(({ target: img }) => {
+      preload.unobserve(img);
+      img.loading = "eager";
+      img.decode().catch(() => {});
+    });
+  }, { root: scroller, rootMargin: "1000px 0px", threshold: 0 });
+  images.forEach((img) => preload.observe(img));
   const observer = new IntersectionObserver((entries) => {
     entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
       const img = entry.target;
       observer.unobserve(img);
       const reveal = () => {
         if (!img.isConnected || overlay.classList.contains("is-closing")) return;
+        if (!img.naturalWidth) return;
+        img.style.removeProperty("background-image");
+        img.style.removeProperty("aspect-ratio");
+        img.classList.remove("case-has-preview");
         if (reducedMotion.matches) {
           settle(img);
           return;
@@ -297,6 +329,7 @@ export function setupPortfolioImageMotion(overlay, scroller) {
   overlay.addEventListener("animationend", onAnimationEnd);
   reducedMotion.addEventListener("change", onMotionPreferenceChange);
   overlay.cleanupImageMotion = () => {
+    preload.disconnect();
     observer.disconnect();
     overlay.removeEventListener("animationend", onAnimationEnd);
     reducedMotion.removeEventListener("change", onMotionPreferenceChange);

@@ -406,6 +406,13 @@
   transition: scale 220ms var(--image-motion-ease), translate 220ms var(--image-motion-ease);
 }
 .project-detail-overlay .case-image-pending { opacity: 0; }
+.project-detail-overlay .case-has-preview {
+  color: transparent;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.project-detail-overlay .case-has-preview.case-image-pending { opacity: 1; }
 .project-detail-overlay .case-image-entering {
   animation: case-image-arrive 480ms var(--image-motion-ease) both;
   animation-delay: var(--image-arrival-delay, 0ms);
