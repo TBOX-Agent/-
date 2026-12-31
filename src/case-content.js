@@ -60,7 +60,7 @@ export function prepareNarrativeCases(overlay, pageId) {
     const examples = document.createElement("div");
     examples.className = "case-example-group";
     examples.append(
-      paragraph('围绕餐饮美食、人物设定、游戏与 AIGC、旅行插画、历史科普和 AI 工具等方向开展测试，根据账号定位策划专属内容 Skill，并结合互动数据筛选潜力笔记进行投流。项目运营三个月累计涨粉 <strong>10,690</strong>，3 个账号突破千粉、6 个账号突破 500 粉；团队每周稳定产出 <strong>44+ 篇笔记</strong>，形成 40 余篇千赞笔记、百余篇百赞笔记，投流成本控制在 <strong>1 万元以内</strong>。'),
+      paragraph('围绕餐饮美食、人物设定、游戏与 AIGC、旅行插画、历史科普和 AI 工具等方向开展测试，根据账号定位策划专属内容 Skill，并结合互动数据筛选潜力笔记进行投流。项目运营三个月累计涨粉 <strong>超 1.5 万</strong>，产出数十篇千赞笔记及多篇万赞爆款内容，总曝光量达 <strong>百万级</strong>；投流 ROI 表现优异，投流成本控制在 <strong>1 万元以内</strong>，定期完成数据复盘并持续优化内容策略，形成可复制的账号运营方法论。'),
       media(accounts, "case-evidence-examples"),
     );
     compose(section,
