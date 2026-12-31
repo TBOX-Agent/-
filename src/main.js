@@ -208,7 +208,7 @@ function createHomeLayoutPage() {
         height: 310,
         rotation: 12,
       }),
-      layoutElement("home-note-one", "note", "800+ 产品注册", {
+      layoutElement("home-note-one", "note", "数千+ 触达用户", {
         x: 620,
         y: 180,
         width: 176,
@@ -216,10 +216,10 @@ function createHomeLayoutPage() {
         rotation: -6,
         tone: "lime",
         kicker: "PRODUCT",
-        value: "800+",
-        text: "产品注册",
+        value: "数千+",
+        text: "触达用户",
       }),
-      layoutElement("home-note-two", "note", "10,690 赛品账号涨粉", {
+      layoutElement("home-note-two", "note", "超 1.5 万 矩阵涨粉", {
         x: 1300,
         y: 665,
         width: 210,
@@ -227,8 +227,8 @@ function createHomeLayoutPage() {
         rotation: 6,
         tone: "orange",
         kicker: "CONTENT",
-        value: "10,690",
-        text: "赛品账号涨粉",
+        value: "超 1.5 万",
+        text: "矩阵涨粉",
       }),
       layoutElement("home-note-three", "note", "70,000+ 直播成交", {
         x: 690,
@@ -1751,11 +1751,11 @@ function renderBundProjectSection(chapterMarker = "PART 01 / 02") {
               <h4>现场转化与内容传播成果</h4>
             </div>
             <div class="project-metric-grid" aria-label="上海外滩大会项目成果">
-              <div><strong>800+</strong><span>产品注册</span></div>
+              <div><strong>数千+</strong><span>触达用户</span></div>
               <div><strong>63</strong><span>公众号新增</span></div>
               <div><strong>近 100</strong><span>社群新增</span></div>
-              <div><strong>61</strong><span>小红书笔记</span></div>
-              <div><strong>35,000</strong><span>相关曝光</span></div>
+              <div><strong>数十篇</strong><span>用户笔记</span></div>
+              <div><strong>数万级</strong><span>品牌曝光</span></div>
             </div>
           </section>
   `;
@@ -1808,7 +1808,7 @@ function renderBundNarrativeSection() {
         </div>
         <div class="case-story-copy">
           <h4>04 活动成果</h4>
-          <p class="case-story-paragraph">项目实现产品注册 <strong>800+</strong>、公众号新增 <strong>63 人</strong>、社群新增<strong>近 100 人</strong>；产生 <strong>61 篇小红书笔记</strong>，关联曝光量达 <strong>3.5 万</strong>。七日内留存率 <strong>80%+</strong>。</p>
+          <p class="case-story-paragraph">展台活动期间累计触达用户 <strong>数千人次</strong>，实现注册转化 <strong>过千</strong>，七日留存率保持<strong>行业较高水平</strong>；社交传播方面带动小红书、朋友圈等平台产生 <strong>数十篇</strong>用户自发笔记，整体曝光量达 <strong>数万级</strong>，有效扩大品牌声量并沉淀行业客户线索。。</p>
         </div>
       </div>
     </section>
@@ -2019,11 +2019,11 @@ function renderFeaturedProjectDetail() {
               <h4>内容产量、账号增长与投放效率同步验证</h4>
             </div>
             <div class="project-metric-grid project-metric-grid-matrix" aria-label="小红书矩阵运营项目成果">
-              <div><strong>10,690</strong><span>三个月累计涨粉</span></div>
+              <div><strong>超 1.5 万</strong><span>三个月累计涨粉</span></div>
               <div><strong>44+</strong><span>每周稳定产出</span></div>
-              <div><strong>40+</strong><span>千赞笔记</span></div>
+              <div><strong>数十篇</strong><span>千赞笔记</span></div>
               <div><strong>100+</strong><span>百赞笔记</span></div>
-              <div><strong>&lt; 10,000</strong><span>推广成本 / 元</span></div>
+              <div><strong>&lt; 1 万</strong><span>投流成本 / 元</span></div>
             </div>
           </section>
 
@@ -2623,7 +2623,7 @@ function renderGrowthProjectDetail() {
               </div>
             </div>
             <div class="project-result-strip project-result-strip-four">
-              <div><strong>10,690</strong><span>矩阵累计涨粉</span></div>
+              <div><strong>超 1.5 万</strong><span>矩阵累计涨粉</span></div>
               <div><strong>70,000+</strong><span>直播直接成交</span></div>
               <div><strong>40+</strong><span>KOC 合作建联</span></div>
               <div><strong>800+</strong><span>外滩大会注册</span></div>
@@ -2734,11 +2734,11 @@ function renderGrowthProjectDetail() {
               </figure>
             </div>
             <div class="project-metric-grid" aria-label="用户拉新成果">
-              <div><strong>800+</strong><span>产品注册</span></div>
+              <div><strong>数千+</strong><span>触达用户</span></div>
               <div><strong>63</strong><span>公众号新增</span></div>
               <div><strong>近 100</strong><span>社群新增</span></div>
-              <div><strong>61</strong><span>小红书笔记</span></div>
-              <div><strong>3.5 万</strong><span>关联曝光</span></div>
+              <div><strong>数十篇</strong><span>用户笔记</span></div>
+              <div><strong>数万级</strong><span>品牌曝光</span></div>
             </div>
           </section>
         </div>
