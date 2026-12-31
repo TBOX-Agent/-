@@ -2022,7 +2022,7 @@ function renderFeaturedProjectDetail() {
               <div><strong>超 1.5 万</strong><span>三个月累计涨粉</span></div>
               <div><strong>44+</strong><span>每周稳定产出</span></div>
               <div><strong>数十篇</strong><span>千赞笔记</span></div>
-              <div><strong>100+</strong><span>百赞笔记</span></div>
+              <div><strong>多篇</strong><span>万赞爆款</span></div>
               <div><strong>&lt; 1 万</strong><span>投流成本 / 元</span></div>
             </div>
           </section>
@@ -2641,7 +2641,7 @@ function renderGrowthProjectDetail() {
                 通过多账号并行测试人设、选题与内容形式，集中管理发布进度和互动数据，
                 筛选高潜笔记进行投流加热，并按阶段复盘不同方向的表现。
               </p>
-              <strong>3 个月涨粉 10,690</strong>
+              <strong>3 个月涨粉 超 1.5 万</strong>
             </div>
             <div class="case-media-grid case-media-grid-content">
               <figure class="case-media-item case-media-item-landscape">
@@ -2654,9 +2654,9 @@ function renderGrowthProjectDetail() {
               </figure>
             </div>
             <div class="project-metric-grid project-metric-grid-matrix" aria-label="小红书矩阵增长成果">
-              <div><strong>3 个</strong><span>账号突破千粉</span></div>
-              <div><strong>6 个</strong><span>账号突破 500 粉</span></div>
-              <div><strong>44+</strong><span>每周稳定发布</span></div>
+              <div><strong>数十篇</strong><span>万赞爆款</span></div>
+              <div><strong>百万级</strong><span>总曝光量</span></div>
+              <div><strong>44+</strong><span>每周稳定产出</span></div>
               <div><strong>1 万内</strong><span>投流成本</span></div>
             </div>
           </section>
